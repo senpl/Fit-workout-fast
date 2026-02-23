@@ -56,7 +56,7 @@
     <string name="renameProfilQuestion">Переименовать этот профиль?</string>
     <string name="SettingLabel">Настройки</string>
     <string name="export_database">Экспорт записей</string>
-    <string name="export_question">Экспортировать базу данных?</string>
+    <string name="export_question">Хотите экспортировать базу данных</string>
     <string name="export_success">База данных экспортирована</string>
     <string name="export_failed">Ошибка экспорта базы данных</string>
     <string name="import_database">Импорт записей</string>
@@ -201,7 +201,7 @@
     <string name="imported_successfully">импортировано</string>
     <string name="import_failed">ошибка импорта</string>
     <string name="import_new_exercise_first">(Сначала импортируйте новые упражнения)</string>
-    <string name="MachineHint">Название упражнения</string>
+    <string name="MachineHint">Название вашего упражнения</string>
     <string name="trapezius">Трапеции</string>
     <string name="obliques">Косые мышцы</string>
     <string name="shoulders">Плечи</string>
@@ -210,7 +210,7 @@
     <string name="fitness_programs">Программы</string>
     <string name="manu_programs">Программы</string>
     <string name="FromProgramLabel">Программы</string>
-    <string name="NewProgramHint">Название программы тренировок</string>
+    <string name="NewProgramHint">Название вашей тренировочной программы</string>
     <string name="ProgramRunnerLabel">Запустить программу</string>
     <string name="ProgramsLabel">Программы</string>
     <string name="machine_name">Название упражнения</string>
