@@ -118,7 +118,7 @@
     <string name="rest_counter_minutes">Mola %d:%02d s</string>
     <string name="rest_counter">Mola %1$d s</string>
     <string name="static_counter_minutes">%d:%02d s</string>
-    <string name="MachineHint">Egzersiz adı</string>
+    <string name="MachineHint">Egzersizinizin adı</string>
     <string name="renameProgram_error_text2">HATA: Bu program adı zaten var. Aynı ada sahip iki program birleştirilemez.</string>
     <string name="renameMachine_error_text2">HATA: Bu egzersiz adı zaten var. Aynı ada ve farklı türlere sahip iki egzersiz birleştirilemez.</string>
     <string name="name">Ad</string>
@@ -180,7 +180,7 @@
     <string name="MachineLabel">Egzersiz</string>
     <string name="RepetitionLabel_short">Tekrar</string>
     <string name="SerieLabel">Set</string>
-    <string name="emptyExercisesInProgram">Yan menüye gidin (hamburger düğmesi), yan menüden programa basın -&gt; ilk olarak programa bir egzersiz ekleyin</string>
+    <string name="emptyExercisesInProgram"><![CDATA[Yan menüye gidin (hamburger düğmesi), yan menüden "Program" düğmesine basın -> ilk olarak programa bir egzersiz ekleyin]]></string>
     <string name="add_exercise_to_program_first">İlk olarak programa bir egzersiz ekleyin. Programlar egzersiz içermek zorundadır.</string>
     <string name="SaveRepsLabel">Tekrarları programa kaydet</string>
     <string name="saved_into_program">Programa kaydedildi</string>
@@ -268,4 +268,13 @@
     <string name="show_exercise">Egzersizi göster</string>
     <string name="urlOfVideoEnd">Videonun bitmesi gereken saniyeleri içeren URL (İsteğe bağlı)</string>
     <string name="ProgramLabel">Programı</string>
+    <string name="time_set">Zamanı ayarla</string>
+    <string name="add_image">Resim ekle</string>
+    <string name="list_of_exercises">Egzersiz listesi</string>
+    <string name="user">kullanıcı</string>
+    <string name="cardioExerciceIndicatorImage">kardiyo egzersizi göstergesi resmi</string>
+    <string name="video_time_in_seconds">Video uzunluğu (saniye)</string>
+    <string name="YTURL">YT URL\'Sİ</string>
+    <string name="YTURLEND">YT URL\'SİNİN SONU</string>
+    <string name="pagerForExercisesChange">egzersiz değişiklikleri için çağrı</string>
 </resources>
