@@ -116,11 +116,11 @@ class AboutFragment : Fragment() {
     }
 
 
-    @Deprecated("Deprecated in Java")
-    override fun onAttach(activity: Activity) {
-        super.onAttach(activity)
-        this.mainActivity = activity as MainActivity
-    }
+//    @Deprecated("Deprecated in Java")
+//    override fun onAttach(activity: Activity) {
+//        super.onAttach(activity)
+//        this.mainActivity = activity as MainActivity
+//    }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,

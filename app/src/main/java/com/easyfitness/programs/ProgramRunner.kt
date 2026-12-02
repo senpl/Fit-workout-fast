@@ -139,10 +139,10 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
     private var staticTimerRunning: Boolean = false
     private var restTimerRunning: Boolean = false
     private val showVideoDialog = mutableStateOf(false)
-    private var _binding: TabProgramRunnerBinding? = null
+    private lateinit var _binding: TabProgramRunnerBinding
 
     // This property is only valid between onCreateView and onDestroyView.
-    private val binding get() = _binding!!
+    private val binding get() = _binding
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -357,7 +357,7 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
 
         val repsEditChange = OnFocusChangeListener { _: View?, hasFocus: Boolean ->
 //            if (!hasFocus) {
-                binding.saveReps.visibility = VISIBLE
+            binding.saveReps.visibility = VISIBLE
 //            }
         }
         binding.repsPicker.onFocusChangeListener = repsEditChange
@@ -798,8 +798,7 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
 
             TYPE_STATIC -> {
                 if (binding.seriesEdit.text.toString().isEmpty() ||
-                    binding.secondsEdit.text.toString().isEmpty() ||
-                    binding.poidsEdit.text.toString().isEmpty()
+                    binding.secondsEdit.text.toString().isEmpty()
                 ) {
                     KToast.warningToast(
                         requireActivity(),
@@ -808,6 +807,9 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
                         KToast.LENGTH_SHORT
                     )
                     return@OnClickListener
+                }
+                if (binding.poidsEdit.text.toString().isEmpty()) {
+                    binding.poidsEdit.setText("0,0")
                 }
                 /* Weight conversion */
                 val tmpPoids =
@@ -830,6 +832,9 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
                     binding.notesInExercise.text.toString(), //Notes
                     timeStr
                 )
+                if (binding.poidsEdit.equals("0,0")) {
+                    binding.poidsEdit.setText("")
+                }
             }
 
             TYPE_CARDIO -> {
@@ -1180,10 +1185,10 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
                 binding.secondsEdit.setText(exercise.seconds.toString())
                 binding.poidsEdit.setText(exercise.poids.toString())
                 binding.restTimeEdit.setText(exercise.secRest.toString())
-                if(exercise.poids<=0.0){
-                    binding.poidsLabel.visibility=GONE
+                if (exercise.poids <= 0.0) {
+                    binding.poidsLabel.visibility = GONE
                     binding.poidsEdit.setText("")
-                    binding.unitShow.visibility=GONE
+                    binding.unitShow.visibility = GONE
                 }
 
                 if (exercise.serie > 1) {
@@ -1408,7 +1413,6 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
     }
 
 
-
     @SuppressLint("SetTextI18n")
     private fun refreshData() {
         daoExerciseInProgram.setProfile(profile)
@@ -1496,11 +1500,6 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
         } catch (ex: Exception) {
             Timber.d(ex, "EX %s", ex.message)
         }
-    }
-
-    override fun onDestroyView() {
-        super.onDestroyView()
-        _binding = null
     }
 
     companion object {

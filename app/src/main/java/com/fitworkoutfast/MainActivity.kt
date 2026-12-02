@@ -210,16 +210,15 @@ class MainActivity : AppCompatActivity() {
         }
         dataList = ArrayList()
         mDrawerLayout = findViewById(R.id.drawer_layout)
-        val activityToolbar = findViewById<Toolbar>(R.id.actionToolbar)
-        val mainContent = findViewById<View>(R.id.main_content) // Need to add this ID to activity_main.xml
+        val mainContent = findViewById<View>(R.id.main_content)
+        mDrawerList = findViewById(R.id.left_drawer)
 
-        ViewCompat.setOnApplyWindowInsetsListener(mDrawerLayout!!) { _, windowInsets ->
+        ViewCompat.setOnApplyWindowInsetsListener(mainContent) { v, windowInsets ->
             val insets = windowInsets.getInsets(WindowInsetsCompat.Type.systemBars())
-            activityToolbar.updatePadding(top = insets.top)
-            mainContent.updatePadding(bottom = insets.bottom)
+            v.updatePadding(top = insets.top, bottom = insets.bottom)
+            mDrawerList.updatePadding(top = insets.top)
             windowInsets
         }
-        mDrawerList = findViewById(R.id.left_drawer)
         val drawerTitleItem = DrawerItem("TITLE", R.drawable.ic_person_black_24dp, true)
         dataList.add(drawerTitleItem)
         dataList.add(DrawerItem(this.resources.getString(R.string.menu_Workout), R.drawable.ic_fitness_center_white_24dp, true))

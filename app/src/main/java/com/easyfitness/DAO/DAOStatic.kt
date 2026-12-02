@@ -83,7 +83,7 @@ class DAOStatic(context: Context) : DAORecord(context) {
 
         // Select All Query
 //        mCursor = null
-        val mCursor = db!!.rawQuery(pRequest, null)
+        val mCursor = db.rawQuery(pRequest, null)
 
         // looping through all rows and adding to list
         if (mCursor.moveToFirst() && mCursor.getCount() > 0) {
@@ -212,7 +212,7 @@ class DAOStatic(context: Context) : DAORecord(context) {
         val db = this.readableDatabase
 
 //        mCursor = null
-        val mCursor = db!!.rawQuery(selectQuery!!, null)
+        val mCursor = db.rawQuery(selectQuery!!, null)
 
         val i = 0.0
 
@@ -272,15 +272,15 @@ class DAOStatic(context: Context) : DAORecord(context) {
         val selectQuery =
             ("SELECT SUM(" + DAORecord.Companion.SERIE + ") FROM " + DAORecord.Companion.TABLE_NAME
                     + " WHERE " + DAORecord.Companion.DATE + "=\"" + lDate + "\" AND " + DAORecord.Companion.MACHINE_KEY + "=" + machine_key)
-        val mCursor = db!!.rawQuery(selectQuery, null)
+        val mCursor = db.rawQuery(selectQuery, null)
 
         // looping through all rows and adding to list
         mCursor.moveToFirst()
-        try {
-            lReturn = mCursor.getInt(0)
+        lReturn = try {
+            mCursor.getInt(0)
         } catch (e: NumberFormatException) {
             //Date date = new Date();
-            lReturn = 0 // Return une valeur
+            0 // Return une valeur
         }
 
         close()
@@ -308,7 +308,7 @@ class DAOStatic(context: Context) : DAORecord(context) {
         val selectQuery =
             ("SELECT " + DAORecord.Companion.SERIE + ", " + DAORecord.Companion.WEIGHT + " FROM " + DAORecord.Companion.TABLE_NAME
                     + " WHERE " + DAORecord.Companion.DATE + "=\"" + lDate + "\" AND " + DAORecord.Companion.MACHINE_KEY + "=" + machine_key)
-        val mCursor = db!!.rawQuery(selectQuery, null)
+        val mCursor = db.rawQuery(selectQuery, null)
 
         // looping through all rows and adding to list
         if (mCursor.moveToFirst()) {
@@ -341,7 +341,7 @@ class DAOStatic(context: Context) : DAORecord(context) {
         val selectQuery =
             ("SELECT " + DAORecord.Companion.SERIE + ", " + DAORecord.Companion.WEIGHT + " FROM " + DAORecord.Companion.TABLE_NAME
                     + " WHERE " + DAORecord.Companion.DATE + "=\"" + lDate + "\"")
-        val mCursor = db!!.rawQuery(selectQuery, null)
+        val mCursor = db.rawQuery(selectQuery, null)
 
         // looping through all rows and adding to list
         if (mCursor.moveToFirst()) {
@@ -369,7 +369,7 @@ class DAOStatic(context: Context) : DAORecord(context) {
         val selectQuery =
             ("SELECT MAX(" + DAORecord.Companion.WEIGHT + "), " + DAORecord.Companion.UNIT + " FROM " + DAORecord.Companion.TABLE_NAME
                     + " WHERE " + DAORecord.Companion.PROFIL_KEY + "=" + p.id + " AND " + DAORecord.Companion.MACHINE_KEY + "=" + m.id)
-        val mCursor = db!!.rawQuery(selectQuery, null)
+        val mCursor = db.rawQuery(selectQuery, null)
 
         // looping through all rows and adding to list
         if (mCursor.moveToFirst()) {
@@ -394,7 +394,7 @@ class DAOStatic(context: Context) : DAORecord(context) {
         val selectQuery =
             ("SELECT MIN(" + DAORecord.Companion.WEIGHT + "), " + DAORecord.Companion.UNIT + " FROM " + DAORecord.Companion.TABLE_NAME
                     + " WHERE " + DAORecord.Companion.PROFIL_KEY + "=" + p.id + " AND " + DAORecord.Companion.MACHINE_KEY + "=" + m.id)
-        val mCursor = db!!.rawQuery(selectQuery, null)
+        val mCursor = db.rawQuery(selectQuery, null)
 
         // looping through all rows and adding to list
         if (mCursor.moveToFirst()) {
@@ -429,7 +429,7 @@ class DAOStatic(context: Context) : DAORecord(context) {
         value.put(DAORecord.Companion.TYPE, DAOMachine.TYPE_STATIC)
 
         // updating row
-        return db!!.update(
+        return db.update(
             DAORecord.Companion.TABLE_NAME, value, DAORecord.Companion.KEY + " = ?",
             arrayOf<String>(m.id.toString())
         )

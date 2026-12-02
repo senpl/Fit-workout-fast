@@ -61,7 +61,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:paddingHorizontal="8dp"
-            android:layout_marginTop="4dp">
+            android:layout_marginTop="2dp">
 
             <ImageButton
                 android:id="@+id/stopWorkoutButton"
@@ -161,7 +161,6 @@
         <com.google.android.material.card.MaterialCardView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="8dp"
             app:cardCornerRadius="16dp"
             app:cardElevation="2dp">
 
@@ -172,8 +171,8 @@
                 android:baselineAligned="false"
                 android:orientation="horizontal"
                 android:background="@color/sweet_dialog_bg_color_dark"
-                android:minHeight="94dp"
-                android:padding="5dp">
+                android:minHeight="64dp"
+                android:padding="2dp">
 
                 <!-- WEIGHT -->
                 <com.google.android.material.card.MaterialCardView
@@ -182,7 +181,8 @@
                     android:layout_margin="5dp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="25"
+                    android:layout_weight="30"
+                    android:minHeight="70dp"
                     android:visibility="visible">
 
                     <LinearLayout
@@ -234,7 +234,7 @@
                                 android:id="@+id/unitShow"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginStart="2dp"
+                                android:layout_marginStart="4dp"
                                 app:layout_constraintBaseline_toBaselineOf="@id/poidsEdit"
                                 app:layout_constraintStart_toEndOf="@id/poidsEdit"
                                 tools:text="kg" />
@@ -287,7 +287,7 @@
                     android:layout_margin="5dp"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="50"
+                    android:layout_weight="45"
                     android:visibility="visible">
 
                     <LinearLayout
@@ -332,9 +332,9 @@
                     android:layout_width="0dp"
                     android:layout_height="match_parent"
                     android:layout_weight="40"
-                    android:minHeight="68dp"
+                    android:minHeight="64dp"
                     android:visibility="gone"
-                    android:layout_margin="5dp">
+                    android:layout_margin="2dp">
 
                     <LinearLayout
                         android:layout_width="match_parent"
@@ -344,9 +344,9 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:gravity="center"
+                            android:layout_marginTop="5dp"
                             android:text="@string/SecondsLabel_short"
-
-                            android:layout_margin="5dp" />
+                            />
 
                         <EditText
                             android:id="@+id/secondsEdit"
@@ -369,22 +369,23 @@
                     android:background="@drawable/edittext_custom_dark_background"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_weight="15"
+                    android:layout_weight="5"
                     android:visibility="visible"
-                    android:layout_margin="5dp">
+                    android:layout_margin="2dp">
 
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:orientation="vertical"
                         android:layout_margin="5dp"
-                        android:layout_gravity="center">
+                        android:layout_gravity="center_horizontal">
 
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:text="@string/SerieLabel"
-                            android:layout_gravity="center"
+                            android:gravity="center"
+                            android:layout_gravity="center_horizontal"
                             android:minWidth="36dp" />
 
                         <EditText
@@ -392,6 +393,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:gravity="center"
+                            android:layout_gravity="center_horizontal"
                             android:inputType="number"
                             tools:text="1"
                             android:textSize="34sp"
@@ -407,7 +409,7 @@
                     android:layout_height="match_parent"
                     android:layout_weight="25"
                     android:visibility="visible"
-                    android:layout_margin="5dp">
+                    android:layout_margin="2dp">
 
                     <LinearLayout
                         android:id="@+id/restTimeLayout"
@@ -415,14 +417,15 @@
                         android:layout_height="wrap_content"
                         android:gravity="center_horizontal"
                         android:orientation="vertical"
-                        android:layout_marginTop="5dp"
-                        android:layout_marginBottom="5dp">
+                        >
 
                         <TextView
                             android:id="@+id/restTimeLabel"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:gravity="center"
+                            android:layout_marginTop="10dp"
+
                             android:text="@string/restLabel" />
 
                         <EditText

@@ -5,14 +5,14 @@ plugins {
 
 android {
     namespace = "com.easyfitness"
-    compileSdk = 37
+    compileSdk 37
 
     defaultConfig {
         applicationId "com.fitworkoutfast"
         minSdkVersion 26
-        targetSdkVersion 36
-        versionCode 89
-        versionName "0.26.22"
+        targetSdkVersion 37
+        versionCode 90
+        versionName "0.26.24"
     }
 
     signingConfigs {
@@ -79,6 +79,7 @@ android {
         includeInApk = false
         includeInBundle = false
     }
+    compileSdkMinor 0
 }
 
 configurations.configureEach {

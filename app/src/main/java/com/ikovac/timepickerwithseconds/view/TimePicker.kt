@@ -269,7 +269,7 @@ class TimePicker @JvmOverloads constructor(
      * @param is24HourView True = 24 hour mode. False = AM/PM.
      */
     fun setIs24HourView(is24HourView: Boolean) {
-        if (mIs24HourView !== is24HourView) {
+        if (mIs24HourView != is24HourView) {
             mIs24HourView = is24HourView
             configurePickerRanges()
             updateHourDisplay()
