@@ -28,7 +28,7 @@
     <string name="indexLabel">Índice</string>
     <string name="MachineHint">Nome do seu exercício</string>
     <string name="add_exercise_to_program_first">Adicione um exercício ao programa primeiro. Nenhum programa sem exercícios é permitido.</string>
-    <string name="emptyExercisesInProgram">Vá ao Menu Lateral (botão de hambúrguer), pressione Programa do Menu Lateral-&gt; adicionar exercício ao programa primeiro</string>
+    <string name="emptyExercisesInProgram"><![CDATA[Vá ao Menu Lateral (botão de hambúrguer), pressione Programa do Menu Lateral-&gt; adicionar exercício ao programa primeiro]]></string>
     <string name="global_warning">Aviso</string>
     <string name="global_cancel">Cancelar</string>
     <string name="global_ok">OK</string>
