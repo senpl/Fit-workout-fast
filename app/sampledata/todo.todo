@@ -1,3 +1,12 @@
+uzupełnić revision i version info
+
+Poprawić zdjęcia aplikacji
+    Bo obecne nie są najnowsze i nie odpowiadają obecnemu designowi
+    Dodać zdjęcie wyboru programu
+
+Poprawić błąd z timerem gdy ekran dzielony
+    Bo to jednak rashuje aplikację produkcyjnie
+
 Spróbować przerobić z ładniejszym dot indicatorem
     Bo da mi to działąnie nie zależnie od liczby kropek
     Teraz przy dużych ponad 19 mogą nie być widoczne.

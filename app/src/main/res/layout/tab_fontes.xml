@@ -191,7 +191,7 @@
                         android:layout_gravity="center"
                         android:gravity="center"
                         android:inputType="number"
-                        android:minEms="2"
+                        android:minEms="4"
                         tools:text="2" />
 
                 </LinearLayout>

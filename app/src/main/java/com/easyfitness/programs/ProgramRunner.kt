@@ -3,9 +3,14 @@ package com.easyfitness.programs
 import android.annotation.SuppressLint
 import android.content.Context
 import android.database.Cursor
+import android.media.AudioAttributes
+import android.media.AudioFocusRequest
+import android.media.AudioManager
 import android.media.MediaPlayer
 import android.media.RingtoneManager
 import android.net.Uri
+import android.os.Build
+import androidx.core.net.toUri
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
@@ -937,35 +942,7 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
                     binding.countDown.text = getString(R.string.rest_finished)
                     binding.restFillBackgroundProgress.visibility = GONE
                     restTimerRunning = false
-                    if (requireContext().getSharedPreferences("playRestSound", Context.MODE_PRIVATE)
-                            .getBoolean("playRestSound", true)
-                    ) {
-                        val mediaPlayer = MediaPlayer()
-                        try {
-                            val uriString = requireContext().getSharedPreferences(
-                                "restSound",
-                                Context.MODE_PRIVATE
-                            ).getString(
-                                "restSound",
-                                RingtoneManager.getDefaultUri(R.raw.chime).toString()
-                            )
-                            val myUri: Uri =
-                                uriString?.toUri() ?: RingtoneManager.getDefaultUri(R.raw.chime)
-                            mediaPlayer.setDataSource(this.requireContext(), myUri)
-                        } catch (e: IOException) {
-                            e.printStackTrace()
-                        } catch (_: FileNotFoundException) {
-                            val uri = RingtoneManager.getDefaultUri(R.raw.chime)
-                            mediaPlayer.setDataSource(uri.toString())
-                        }
-                        try {
-                            mediaPlayer.prepare()
-                            mediaPlayer.isLooping = false
-                            mediaPlayer.start()
-                        } catch (e: IOException) {
-                            e.printStackTrace()
-                        }
-                    }
+                    playSoundWithPriority("playRestSound", "restSound")
                 }
                 .build()
             restTimer?.start()
@@ -1204,36 +1181,93 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
         val staticFinishStr =
             getString(R.string.End) + " " + exercise.seconds.toString() + " " + getString(R.string.SecondsLabel_short)
         binding.countDownStatic.text = staticFinishStr
-        if (requireContext().getSharedPreferences(
-                "playStaticExerciseFinishSound",
-                Context.MODE_PRIVATE
-            ).getBoolean("playStaticExerciseFinishSound", true)
-        ) {
-            val mediaPlayer = MediaPlayer()
-            try {
-                val uriString = requireContext().getSharedPreferences(
-                    "staticSound",
-                    Context.MODE_PRIVATE
-                ).getString(
-                    "staticSound",
-                    RingtoneManager.getDefaultUri(R.raw.chime).toString()
-                )
-                val myUri: Uri = uriString?.toUri() ?: RingtoneManager.getDefaultUri(R.raw.chime)
-                mediaPlayer.setDataSource(requireContext(), myUri)
-            } catch (e: IOException) {
-                e.printStackTrace()
-            } catch (_: FileNotFoundException) {
-                val uri = RingtoneManager.getDefaultUri(R.raw.chime)
-                mediaPlayer.setDataSource(uri.toString())
-            }
-            try {
-                mediaPlayer.prepare()
-                mediaPlayer.isLooping = false
-                mediaPlayer.start()
-            } catch (e: IOException) {
-                e.printStackTrace()
-            }
+        playSoundWithPriority("playStaticExerciseFinishSound", "staticSound")
+    }
 
+    private fun playSoundWithPriority(togglePrefKey: String, soundUriPrefKey: String) {
+        val context = context ?: return
+        val prefs = context.getSharedPreferences(togglePrefKey, Context.MODE_PRIVATE)
+        if (!prefs.getBoolean(togglePrefKey, true)) {
+            return
+        }
+
+        val audioManager = context.getSystemService(Context.AUDIO_SERVICE) as? AudioManager
+        val audioAttributes = AudioAttributes.Builder()
+            .setUsage(AudioAttributes.USAGE_ALARM)
+            .setContentType(AudioAttributes.CONTENT_TYPE_SONIFICATION)
+            .build()
+
+        val focusRequest = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
+                .setAudioAttributes(audioAttributes)
+                .setWillPauseWhenDucked(true)
+                .build()
+        } else {
+            null
+        }
+
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            focusRequest?.let { audioManager?.requestAudioFocus(it) }
+        } else {
+            @Suppress("DEPRECATION")
+            audioManager?.requestAudioFocus(
+                null,
+                AudioManager.STREAM_ALARM,
+                AudioManager.AUDIOFOCUS_GAIN_TRANSIENT
+            )
+        }
+
+        val abandonFocus = {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                focusRequest?.let { audioManager?.abandonAudioFocusRequest(it) }
+            } else {
+                @Suppress("DEPRECATION")
+                audioManager?.abandonAudioFocus(null)
+            }
+        }
+
+        val mediaPlayer = MediaPlayer().apply {
+            setAudioAttributes(audioAttributes)
+        }
+
+        try {
+            val soundPrefs = context.getSharedPreferences(soundUriPrefKey, Context.MODE_PRIVATE)
+            val uriString = soundPrefs.getString(
+                soundUriPrefKey,
+                RingtoneManager.getDefaultUri(R.raw.chime).toString()
+            )
+            val myUri: Uri = uriString?.toUri() ?: RingtoneManager.getDefaultUri(R.raw.chime)
+            mediaPlayer.setDataSource(context, myUri)
+        } catch (e: Exception) {
+            try {
+                val uri = RingtoneManager.getDefaultUri(R.raw.chime)
+                mediaPlayer.setDataSource(context, uri)
+            } catch (e2: Exception) {
+                e2.printStackTrace()
+                abandonFocus()
+                return
+            }
+        }
+
+        mediaPlayer.setOnCompletionListener { mp ->
+            abandonFocus()
+            mp.release()
+        }
+
+        mediaPlayer.setOnErrorListener { mp, _, _ ->
+            abandonFocus()
+            mp.release()
+            true
+        }
+
+        try {
+            mediaPlayer.prepare()
+            mediaPlayer.isLooping = false
+            mediaPlayer.start()
+        } catch (e: Exception) {
+            e.printStackTrace()
+            abandonFocus()
+            mediaPlayer.release()
         }
     }
 
