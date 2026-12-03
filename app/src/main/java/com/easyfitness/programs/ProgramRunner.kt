@@ -694,6 +694,7 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
 
 
     private val clickStaticTimer = OnClickListener {
+        if (!::staticTimer.isInitialized) return@OnClickListener
         staticTimerRunning = if (!staticTimerRunning) {
             if (staticTimer.isPause) {
                 staticTimer.resume()
@@ -708,11 +709,13 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
     }
 
     private val clickStaticReset = OnClickListener {
+        if (!::staticTimer.isInitialized) return@OnClickListener
         staticTimer.restart()
         staticTimerRunning = true
     }
 
     private val clickResetStaticTimer = OnLongClickListener {
+        if (!::staticTimer.isInitialized) return@OnLongClickListener true
         staticTimer.restart()
         staticTimerRunning = true
         true
@@ -927,22 +930,34 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
                 .initialDelay(0)
                 .take(restTime)
                 .onEmit { count ->
-                    binding.restFillBackgroundProgress.setProgress(count.toInt() * progressScaleFix)
-                    if (count < 60) {
-                        binding.countDown.text = getString(R.string.rest_counter, count)
-                    } else {
-                        val minutes: Int = ((count % 3600) / 60).toInt()
-                        val seconds: Int = (count % 60).toInt()
-                        binding.countDown.text =
-                            getString(R.string.rest_counter_minutes, minutes, seconds)
+                    if (!isAdded || context == null) return@onEmit
+                    try {
+                        binding.restFillBackgroundProgress.setProgress(count.toInt() * progressScaleFix)
+                        if (count < 60) {
+                            binding.countDown.text = getString(R.string.rest_counter, count)
+                        } else {
+                            val minutes: Int = ((count % 3600) / 60).toInt()
+                            val seconds: Int = (count % 60).toInt()
+                            binding.countDown.text =
+                                getString(R.string.rest_counter_minutes, minutes, seconds)
+                        }
+                    } catch (_: Exception) {}
+                }
+                .onError {
+                    if (isAdded && context != null) {
+                        try {
+                            binding.countDown.text = getString(R.string.error)
+                        } catch (_: Exception) {}
                     }
                 }
-                .onError { binding.countDown.text = getString(R.string.error) }
                 .onComplete {
-                    binding.countDown.text = getString(R.string.rest_finished)
-                    binding.restFillBackgroundProgress.visibility = GONE
-                    restTimerRunning = false
-                    playSoundWithPriority("playRestSound", "restSound")
+                    if (!isAdded || context == null) return@onComplete
+                    try {
+                        binding.countDown.text = getString(R.string.rest_finished)
+                        binding.restFillBackgroundProgress.visibility = GONE
+                        restTimerRunning = false
+                        playSoundWithPriority("playRestSound", "restSound")
+                    } catch (_: Exception) {}
                 }
                 .build()
             restTimer?.start()
@@ -1008,6 +1023,19 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
     override fun onStop() {
         super.onStop()
         requireActivity().window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+    }
+
+    override fun onDestroyView() {
+        try {
+            restTimer?.stop()
+            restTimer = null
+            if (::staticTimer.isInitialized) {
+                staticTimer.stop()
+            }
+        } catch (e: Exception) {
+            e.printStackTrace()
+        }
+        super.onDestroyView()
     }
 
     val name: String?
@@ -1097,19 +1125,31 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
                     .initialDelay(0)
                     .take(exercise.seconds + staticPrepareTime)
                     .onEmit { count ->
-                        binding.staticFillBackgroundProgress.setProgress(count.toInt() * progressScaleFix)
-                        if (count < 60) {
-                            binding.countDownStatic.text = getString(R.string.count_string, count)
-                        } else {
-                            val minutes: Int = ((count % 3600) / 60).toInt()
-                            val seconds: Int = (count % 60).toInt()
-                            binding.countDownStatic.text =
-                                getString(R.string.static_counter_minutes, minutes, seconds)
+                        if (!isAdded || context == null) return@onEmit
+                        try {
+                            binding.staticFillBackgroundProgress.setProgress(count.toInt() * progressScaleFix)
+                            if (count < 60) {
+                                binding.countDownStatic.text = getString(R.string.count_string, count)
+                            } else {
+                                val minutes: Int = ((count % 3600) / 60).toInt()
+                                val seconds: Int = (count % 60).toInt()
+                                binding.countDownStatic.text =
+                                    getString(R.string.static_counter_minutes, minutes, seconds)
+                            }
+                        } catch (_: Exception) {}
+                    }
+                    .onError {
+                        if (isAdded && context != null) {
+                            try {
+                                binding.countDownStatic.text = getString(R.string.error)
+                            } catch (_: Exception) {}
                         }
                     }
-                    .onError { binding.countDownStatic.text = getString(R.string.error) }
                     .onComplete {
-                        finishStaticTimer(exercise)
+                        if (!isAdded || context == null) return@onComplete
+                        try {
+                            finishStaticTimer(exercise)
+                        } catch (_: Exception) {}
                     }
                     .build()
             }
@@ -1201,6 +1241,7 @@ class ProgramRunner : Fragment(R.layout.tab_program_runner) {
             AudioFocusRequest.Builder(AudioManager.AUDIOFOCUS_GAIN_TRANSIENT)
                 .setAudioAttributes(audioAttributes)
                 .setWillPauseWhenDucked(true)
+                .setOnAudioFocusChangeListener { }
                 .build()
         } else {
             null

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_version" translatable="false">0.26.26</string>
+    <string name="app_version" translatable="false">0.26.28</string>
     <string name="database_version_label" translatable="false">Database version: </string>
     <string name="author_label">Author: </string>
     <string name="author" translatable="false">Michał Urbanek</string>
@@ -10,7 +10,9 @@
     <string name="email_url" translatable="false">urbanekmike@gmail.com</string>
     <string name="revision_history_label" translatable="false">Revision History: </string>
     <string name="revision_history" translatable="false">\n
-            v0.26.26: December 3, 2026\n
+            v0.26.28: December 3, 2026\n
+                fix of timers in windows that are shared with other apps
+            v0.26.27: December 3, 2026\n
                 Fix sound priority to interrupt playing music. Sets visibility fixed when visible(over 1).
                 new languages supported, Russina and partly greek.
             v0.26.19: May 6, 2026\n
