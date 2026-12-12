@@ -331,7 +331,7 @@ class CsvReader {
                         && currentLetter == userSettings.textQualifier) {
                         // this will be a text qualified column, so
                         // we need to set startedWithQualifier to make it
-                        // enter the seperate branch to handle text
+                        // enter the separate branch to handle text
                         // qualified columns
                         lastLetter = currentLetter
 
